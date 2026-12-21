@@ -8,9 +8,6 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import androidx.annotation.Nullable;
 
-/**
- * SQLiteOpenHelper for QuanLyThuVien, following the MyDatabase pattern from SQLiteDemo.
- */
 public class MyDatabase extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "QuanLyThuVien.sqlite";
