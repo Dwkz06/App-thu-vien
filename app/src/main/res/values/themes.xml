@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.QuanLyThuVien" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/forest_green</item>
+        <item name="android:windowBackground">@color/bg_cream</item>
+        <item name="android:statusBarColor">@color/bg_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.QuanLyThuVien" parent="Base.Theme.QuanLyThuVien" />
+
+    <style name="NavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_active_pill</item>
+        <item name="android:width">68dp</item>
+        <item name="android:height">42dp</item>
+        <item name="shapeAppearance">@style/NavPillShape</item>
+    </style>
+
+    <style name="NavPillShape" parent="ShapeAppearance.Material3.Corner.Full" />
+</resources>

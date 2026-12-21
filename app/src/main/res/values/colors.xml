@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="bg_cream">#FDF8EE</color>
+    <color name="forest_green">#0C4A3B</color>
+    <color name="forest_button">#0C5440</color>
+    <color name="text_muted">#6B7F78</color>
+    <color name="nav_active_pill">#DCECE5</color>
+    <color name="nav_inactive_icon">#4A5D57</color>
+
+    <color name="card_peach_start">#FFEAD2</color>
+    <color name="card_peach_end">#FCDDC0</color>
+    <color name="card_blue">#E7F3FA</color>
+    <color name="card_yellow">#FFF5D6</color>
+    <color name="badge_bg">#FFF3C4</color>
+    <color name="badge_stroke">#F5D67B</color>
+    <color name="card_stroke">#EFE8D8</color>
+</resources>

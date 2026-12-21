@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">QuanLyThuVien</string>
+    <string name="brand_title">ThưViện</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_profile">Tài khoản</string>
+</resources>
