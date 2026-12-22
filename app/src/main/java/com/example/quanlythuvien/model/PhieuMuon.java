@@ -3,7 +3,6 @@ package com.example.quanlythuvien.model;
 public class PhieuMuon {
     private int maPhieuMuon;
     private int maNguoiDung;
-    private String ngayYeuCau;
     private String ngayMuon;
     private String hanTra;
     private String trangThai;
@@ -12,10 +11,10 @@ public class PhieuMuon {
     public PhieuMuon() {
     }
 
-    public PhieuMuon(int maPhieuMuon, int maNguoiDung, String ngayYeuCau, String ngayMuon, String hanTra, String trangThai, String ghiChu) {
+    public PhieuMuon(int maPhieuMuon, int maNguoiDung, String ngayMuon,
+                     String hanTra, String trangThai, String ghiChu) {
         this.maPhieuMuon = maPhieuMuon;
         this.maNguoiDung = maNguoiDung;
-        this.ngayYeuCau = ngayYeuCau;
         this.ngayMuon = ngayMuon;
         this.hanTra = hanTra;
         this.trangThai = trangThai;
@@ -36,14 +35,6 @@ public class PhieuMuon {
 
     public void setMaNguoiDung(int maNguoiDung) {
         this.maNguoiDung = maNguoiDung;
-    }
-
-    public String getNgayYeuCau() {
-        return ngayYeuCau;
-    }
-
-    public void setNgayYeuCau(String ngayYeuCau) {
-        this.ngayYeuCau = ngayYeuCau;
     }
 
     public String getNgayMuon() {
@@ -80,14 +71,6 @@ public class PhieuMuon {
 
     @Override
     public String toString() {
-        return "PhieuMuon{" +
-                "maPhieuMuon=" + maPhieuMuon +
-                ", maNguoiDung=" + maNguoiDung +
-                ", ngayYeuCau='" + ngayYeuCau + '\'' +
-                ", ngayMuon='" + ngayMuon + '\'' +
-                ", hanTra='" + hanTra + '\'' +
-                ", trangThai='" + trangThai + '\'' +
-                ", ghiChu='" + ghiChu + '\'' +
-                '}';
+        return "PhieuMuon #" + maPhieuMuon + " (" + trangThai + ")";
     }
 }

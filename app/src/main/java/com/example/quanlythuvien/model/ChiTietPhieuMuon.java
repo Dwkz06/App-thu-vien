@@ -4,16 +4,16 @@ public class ChiTietPhieuMuon {
     private int maChiTiet;
     private int maPhieuMuon;
     private int maSach;
-    private int soLuongMuon;
+    private int soLuong;
 
     public ChiTietPhieuMuon() {
     }
 
-    public ChiTietPhieuMuon(int maChiTiet, int maPhieuMuon, int maSach, int soLuongMuon) {
+    public ChiTietPhieuMuon(int maChiTiet, int maPhieuMuon, int maSach, int soLuong) {
         this.maChiTiet = maChiTiet;
         this.maPhieuMuon = maPhieuMuon;
         this.maSach = maSach;
-        this.soLuongMuon = soLuongMuon;
+        this.soLuong = soLuong;
     }
 
     public int getMaChiTiet() {
@@ -40,21 +40,16 @@ public class ChiTietPhieuMuon {
         this.maSach = maSach;
     }
 
-    public int getSoLuongMuon() {
-        return soLuongMuon;
+    public int getSoLuong() {
+        return soLuong;
     }
 
-    public void setSoLuongMuon(int soLuongMuon) {
-        this.soLuongMuon = soLuongMuon;
+    public void setSoLuong(int soLuong) {
+        this.soLuong = soLuong;
     }
 
     @Override
     public String toString() {
-        return "ChiTietPhieuMuon{" +
-                "maChiTiet=" + maChiTiet +
-                ", maPhieuMuon=" + maPhieuMuon +
-                ", maSach=" + maSach +
-                ", soLuongMuon=" + soLuongMuon +
-                '}';
+        return "ChiTiet #" + maChiTiet + " - Sach #" + maSach + " (SL: " + soLuong + ")";
     }
 }
