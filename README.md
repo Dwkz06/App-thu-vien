@@ -1,4 +1,4 @@
-# App-thu-vien
+# App thư viện
 Đồ án môn lập trình Android trường UTT
 
 ## 1. Chạy project
