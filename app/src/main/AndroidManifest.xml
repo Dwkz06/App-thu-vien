@@ -21,6 +21,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Gói 2: Thể loại & Kho sách (Admin) -->
+        <activity
+            android:name=".ui.QuanLySachActivity"
+            android:exported="false"
+            android:label="@string/title_quan_ly_sach" />
+        <activity
+            android:name=".ui.QuanLyTheLoaiActivity"
+            android:exported="false"
+            android:label="@string/title_quan_ly_the_loai" />
     </application>
 
 </manifest>
