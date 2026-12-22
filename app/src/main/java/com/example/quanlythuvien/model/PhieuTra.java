@@ -4,17 +4,18 @@ public class PhieuTra {
     private int maPhieuTra;
     private int maPhieuMuon;
     private String ngayTra;
-    private String tinhTrangSach;
+    private String trangThai;
     private String ghiChu;
 
     public PhieuTra() {
     }
 
-    public PhieuTra(int maPhieuTra, int maPhieuMuon, String ngayTra, String tinhTrangSach, String ghiChu) {
+    public PhieuTra(int maPhieuTra, int maPhieuMuon, String ngayTra,
+                    String trangThai, String ghiChu) {
         this.maPhieuTra = maPhieuTra;
         this.maPhieuMuon = maPhieuMuon;
         this.ngayTra = ngayTra;
-        this.tinhTrangSach = tinhTrangSach;
+        this.trangThai = trangThai;
         this.ghiChu = ghiChu;
     }
 
@@ -42,12 +43,12 @@ public class PhieuTra {
         this.ngayTra = ngayTra;
     }
 
-    public String getTinhTrangSach() {
-        return tinhTrangSach;
+    public String getTrangThai() {
+        return trangThai;
     }
 
-    public void setTinhTrangSach(String tinhTrangSach) {
-        this.tinhTrangSach = tinhTrangSach;
+    public void setTrangThai(String trangThai) {
+        this.trangThai = trangThai;
     }
 
     public String getGhiChu() {
@@ -60,12 +61,6 @@ public class PhieuTra {
 
     @Override
     public String toString() {
-        return "PhieuTra{" +
-                "maPhieuTra=" + maPhieuTra +
-                ", maPhieuMuon=" + maPhieuMuon +
-                ", ngayTra='" + ngayTra + '\'' +
-                ", tinhTrangSach='" + tinhTrangSach + '\'' +
-                ", ghiChu='" + ghiChu + '\'' +
-                '}';
+        return "PhieuTra #" + maPhieuTra + " (" + trangThai + ")";
     }
 }

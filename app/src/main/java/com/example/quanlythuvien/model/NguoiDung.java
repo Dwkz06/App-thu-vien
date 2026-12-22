@@ -8,12 +8,12 @@ public class NguoiDung {
     private String soDienThoai;
     private String vaiTro;
     private int trangThai;
-    private String ngayTao;
 
     public NguoiDung() {
     }
 
-    public NguoiDung(int maNguoiDung, String hoTen, String email, String matKhau, String soDienThoai, String vaiTro, int trangThai, String ngayTao) {
+    public NguoiDung(int maNguoiDung, String hoTen, String email, String matKhau,
+                     String soDienThoai, String vaiTro, int trangThai) {
         this.maNguoiDung = maNguoiDung;
         this.hoTen = hoTen;
         this.email = email;
@@ -21,7 +21,6 @@ public class NguoiDung {
         this.soDienThoai = soDienThoai;
         this.vaiTro = vaiTro;
         this.trangThai = trangThai;
-        this.ngayTao = ngayTao;
     }
 
     public int getMaNguoiDung() {
@@ -80,25 +79,8 @@ public class NguoiDung {
         this.trangThai = trangThai;
     }
 
-    public String getNgayTao() {
-        return ngayTao;
-    }
-
-    public void setNgayTao(String ngayTao) {
-        this.ngayTao = ngayTao;
-    }
-
     @Override
     public String toString() {
-        return "NguoiDung{" +
-                "maNguoiDung=" + maNguoiDung +
-                ", hoTen='" + hoTen + '\'' +
-                ", email='" + email + '\'' +
-                ", matKhau='" + matKhau + '\'' +
-                ", soDienThoai='" + soDienThoai + '\'' +
-                ", vaiTro='" + vaiTro + '\'' +
-                ", trangThai=" + trangThai +
-                ", ngayTao='" + ngayTao + '\'' +
-                '}';
+        return hoTen + " (" + vaiTro + ")";
     }
 }

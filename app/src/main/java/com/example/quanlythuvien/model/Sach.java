@@ -2,32 +2,36 @@ package com.example.quanlythuvien.model;
 
 public class Sach {
     private int maSach;
+    private String maCode;
     private String tenSach;
     private String tacGia;
-    private Integer maTheLoai;
     private String nhaXuatBan;
     private Integer namXuatBan;
-    private String moTa;
-    private String hinhAnh;
-    private int soLuong;
+    private Integer maTheLoai;
+    private int tongSoLuong;
     private int soLuongCon;
-    private String ngayTao;
+    private String anhBia;
+    private String moTa;
+    private int noiBat;
 
     public Sach() {
     }
 
-    public Sach(int maSach, String tenSach, String tacGia, Integer maTheLoai, String nhaXuatBan, Integer namXuatBan, String moTa, String hinhAnh, int soLuong, int soLuongCon, String ngayTao) {
+    public Sach(int maSach, String maCode, String tenSach, String tacGia,
+                String nhaXuatBan, Integer namXuatBan, Integer maTheLoai,
+                int tongSoLuong, int soLuongCon, String anhBia, String moTa, int noiBat) {
         this.maSach = maSach;
+        this.maCode = maCode;
         this.tenSach = tenSach;
         this.tacGia = tacGia;
-        this.maTheLoai = maTheLoai;
         this.nhaXuatBan = nhaXuatBan;
         this.namXuatBan = namXuatBan;
-        this.moTa = moTa;
-        this.hinhAnh = hinhAnh;
-        this.soLuong = soLuong;
+        this.maTheLoai = maTheLoai;
+        this.tongSoLuong = tongSoLuong;
         this.soLuongCon = soLuongCon;
-        this.ngayTao = ngayTao;
+        this.anhBia = anhBia;
+        this.moTa = moTa;
+        this.noiBat = noiBat;
     }
 
     public int getMaSach() {
@@ -36,6 +40,14 @@ public class Sach {
 
     public void setMaSach(int maSach) {
         this.maSach = maSach;
+    }
+
+    public String getMaCode() {
+        return maCode;
+    }
+
+    public void setMaCode(String maCode) {
+        this.maCode = maCode;
     }
 
     public String getTenSach() {
@@ -54,14 +66,6 @@ public class Sach {
         this.tacGia = tacGia;
     }
 
-    public Integer getMaTheLoai() {
-        return maTheLoai;
-    }
-
-    public void setMaTheLoai(Integer maTheLoai) {
-        this.maTheLoai = maTheLoai;
-    }
-
     public String getNhaXuatBan() {
         return nhaXuatBan;
     }
@@ -78,28 +82,20 @@ public class Sach {
         this.namXuatBan = namXuatBan;
     }
 
-    public String getMoTa() {
-        return moTa;
+    public Integer getMaTheLoai() {
+        return maTheLoai;
     }
 
-    public void setMoTa(String moTa) {
-        this.moTa = moTa;
+    public void setMaTheLoai(Integer maTheLoai) {
+        this.maTheLoai = maTheLoai;
     }
 
-    public String getHinhAnh() {
-        return hinhAnh;
+    public int getTongSoLuong() {
+        return tongSoLuong;
     }
 
-    public void setHinhAnh(String hinhAnh) {
-        this.hinhAnh = hinhAnh;
-    }
-
-    public int getSoLuong() {
-        return soLuong;
-    }
-
-    public void setSoLuong(int soLuong) {
-        this.soLuong = soLuong;
+    public void setTongSoLuong(int tongSoLuong) {
+        this.tongSoLuong = tongSoLuong;
     }
 
     public int getSoLuongCon() {
@@ -110,28 +106,32 @@ public class Sach {
         this.soLuongCon = soLuongCon;
     }
 
-    public String getNgayTao() {
-        return ngayTao;
+    public String getAnhBia() {
+        return anhBia;
     }
 
-    public void setNgayTao(String ngayTao) {
-        this.ngayTao = ngayTao;
+    public void setAnhBia(String anhBia) {
+        this.anhBia = anhBia;
+    }
+
+    public String getMoTa() {
+        return moTa;
+    }
+
+    public void setMoTa(String moTa) {
+        this.moTa = moTa;
+    }
+
+    public int getNoiBat() {
+        return noiBat;
+    }
+
+    public void setNoiBat(int noiBat) {
+        this.noiBat = noiBat;
     }
 
     @Override
     public String toString() {
-        return "Sach{" +
-                "maSach=" + maSach +
-                ", tenSach='" + tenSach + '\'' +
-                ", tacGia='" + tacGia + '\'' +
-                ", maTheLoai=" + maTheLoai +
-                ", nhaXuatBan='" + nhaXuatBan + '\'' +
-                ", namXuatBan=" + namXuatBan +
-                ", moTa='" + moTa + '\'' +
-                ", hinhAnh='" + hinhAnh + '\'' +
-                ", soLuong=" + soLuong +
-                ", soLuongCon=" + soLuongCon +
-                ", ngayTao='" + ngayTao + '\'' +
-                '}';
+        return maCode + " - " + tenSach;
     }
 }
