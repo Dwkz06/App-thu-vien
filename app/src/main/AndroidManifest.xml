@@ -28,6 +28,9 @@
         <activity
             android:name=".activity.ChiTietSachActivity"
             android:exported="false" />
+        <activity android:name=".activity.TaoPhieuMuonActivity" android:exported="true" />
+        <activity android:name=".activity.LichSuDocGiaActivity" android:exported="false" />
+        <activity android:name=".activity.DuyetPhieuMuonActivity" android:exported="false" />
     </application>
 
 </manifest>
