@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bang mau chuan Nhom 7 (Muc 4.4) -->
+    <color name="colorPrimary">#1E3A5F</color>
+    <color name="colorAccent">#E67E22</color>
+    <color name="colorSuccess">#15803D</color>
+    <color name="colorDanger">#DC2626</color>
+    <color name="colorBg">#F8FAFC</color>
+    <color name="colorText">#0F172A</color>
+
+    <!-- Mau phu tro rieng cho Goi 3 -->
+    <color name="goi3_card_bg">#FFFFFF</color>
+    <color name="goi3_text_sub">#64748B</color>
+    <color name="goi3_header_sub">#CBD5E1</color>
+    <color name="goi3_border">#E2E8F0</color>
+    <color name="goi3_search_border">#CBD5E1</color>
+    <color name="goi3_badge_cat_bg">#E0F2FE</color>
+    <color name="goi3_badge_cat_text">#0369A1</color>
+    <color name="goi3_badge_new_bg">#0284C7</color>
+    <color name="goi3_success_bg">#DCFCE7</color>
+    <color name="goi3_danger_bg">#FEE2E2</color>
+    <color name="goi3_nav_inactive">#64748B</color>
+    <color name="goi3_btn_disabled">#94A3B8</color>
+</resources>
