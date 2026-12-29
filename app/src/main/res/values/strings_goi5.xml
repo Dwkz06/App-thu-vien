@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chuoi hien thi rieng cho Goi 5 (tranh xung dot voi strings.xml chung) -->
+    <string name="goi5_btn_back">← Quay lại</string>
+    <string name="goi5_title_thong_ke">Thống kê &amp; Báo cáo</string>
+    <string name="goi5_section_kpi">Tổng quan thư viện</string>
+    <string name="goi5_kpi_tong_dau_sach">Tổng đầu sách</string>
+    <string name="goi5_kpi_dang_muon">Phiếu đang mượn</string>
+    <string name="goi5_kpi_qua_han">Phiếu quá hạn</string>
+    <string name="goi5_kpi_doc_gia_hoat_dong">Độc giả hoạt động</string>
+    <string name="goi5_section_top_sach">Top 5 sách mượn nhiều nhất</string>
+    <string name="goi5_top_sach_rong">Chưa có dữ liệu sách được mượn.</string>
+    <string name="goi5_section_bao_cao">Lưu báo cáo cục bộ</string>
+    <string name="goi5_mo_ta_bao_cao">Xuất số liệu hiện tại ra file bao_cao_thuvien.txt trong bộ nhớ trong</string>
+    <string name="goi5_btn_xuat_bao_cao">Xuất bao_cao_thuvien.txt</string>
+    <string name="goi5_btn_doc_bao_cao">Đọc lại báo cáo đã xuất</string>
+    <string name="goi5_toast_xuat_thanh_cong">Đã xuất báo cáo ra file bao_cao_thuvien.txt</string>
+    <string name="goi5_toast_xuat_that_bai">Xuất báo cáo thất bại, vui lòng thử lại</string>
+    <string name="goi5_toast_chua_co_bao_cao">Chưa có file báo cáo nào được xuất</string>
+    <string name="goi5_dialog_bao_cao_title">Nội dung bao_cao_thuvien.txt</string>
+    <string name="goi5_btn_dong">Đóng</string>
+
+    <!-- Chuoi cho man Quan ly Doc gia (Vong 3) -->
+    <string name="goi5_title_quan_ly_doc_gia">Quản lý Độc giả</string>
+    <string name="goi5_hint_tim_doc_gia">Tìm theo họ tên, email hoặc SĐT...</string>
+    <string name="goi5_btn_tim">Tìm</string>
+    <string name="goi5_trang_thai_hoat_dong">Hoạt động</string>
+    <string name="goi5_trang_thai_da_khoa">Đã khóa</string>
+    <string name="goi5_doc_gia_rong">Không tìm thấy độc giả nào.</string>
+    <string name="goi5_sdt_chua_cap_nhat">(Chưa cập nhật)</string>
+    <string name="goi5_menu_khoa_mo_mac_dinh">Khóa / Mở khóa tài khoản</string>
+    <string name="goi5_menu_khoa_tai_khoan">Khóa tài khoản</string>
+    <string name="goi5_menu_mo_khoa_tai_khoan">Mở khóa tài khoản</string>
+    <string name="goi5_menu_dat_lai_mat_khau">Đặt lại mật khẩu (123456)</string>
+    <string name="goi5_btn_thao_tac_desc">Tùy chọn tài khoản độc giả</string>
+    <string name="goi5_dialog_xac_nhan_title">Xác nhận thao tác</string>
+    <string name="goi5_btn_dong_y">Đồng ý</string>
+    <string name="goi5_btn_huy">Hủy</string>
+    <string name="goi5_toast_khoa_thanh_cong">Đã khóa tài khoản độc giả</string>
+    <string name="goi5_toast_mo_khoa_thanh_cong">Đã mở khóa tài khoản độc giả</string>
+    <string name="goi5_toast_cap_nhat_that_bai">Cập nhật thất bại, vui lòng thử lại</string>
+    <string name="goi5_toast_reset_mk_thanh_cong">Đã đặt lại mật khẩu về 123456</string>
+    <string name="goi5_toast_reset_mk_that_bai">Đặt lại mật khẩu thất bại</string>
+</resources>

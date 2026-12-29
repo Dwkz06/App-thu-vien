@@ -21,6 +21,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".activity.ThongKeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.QuanLyDocGiaActivity"
+            android:exported="false" />
         <!-- Gói 2: Thể loại & Kho sách (Admin) -->
         <activity
             android:name=".ui.QuanLySachActivity"
@@ -41,5 +47,4 @@
         <activity android:name=".activity.LichSuDocGiaActivity" android:exported="false" />
         <activity android:name=".activity.DuyetPhieuMuonActivity" android:exported="false" />
     </application>
-
 </manifest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bang mau chuan Nhom 7 - rieng cho Goi 5 (tranh xung dot voi colors.xml chung) -->
+    <color name="goi5_primary_navy">#1E3A5F</color>
+    <color name="goi5_accent_orange">#E67E22</color>
+    <color name="goi5_success_green">#15803D</color>
+    <color name="goi5_danger_red">#DC2626</color>
+    <color name="goi5_bg_light">#F8FAFC</color>
+    <color name="goi5_text_primary">#0F172A</color>
+    <color name="goi5_text_secondary">#475569</color>
+    <color name="goi5_white">#FFFFFF</color>
+    <color name="goi5_border_light">#CBD5E1</color>
+    <color name="goi5_divider_light">#E2E8F0</color>
+    <color name="goi5_header_btn_bg">#2C4D75</color>
+    <color name="goi5_badge_green_bg">#DCFCE7</color>
+    <color name="goi5_badge_red_bg">#FEE2E2</color>
+</resources>

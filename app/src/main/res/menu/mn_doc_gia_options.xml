@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/mn_khoa_mo_tai_khoan"
+        android:title="@string/goi5_menu_khoa_mo_mac_dinh" />
+    <item
+        android:id="@+id/mn_dat_lai_mat_khau"
+        android:title="@string/goi5_menu_dat_lai_mat_khau" />
+</menu>
