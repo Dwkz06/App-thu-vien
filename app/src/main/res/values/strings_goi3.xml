@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header & Home Doc gia -->
+    <string name="goi3_title_library">Thư viện UTT</string>
+    <string name="goi3_default_reader_name">Nguyễn Văn Long Thái</string>
+    <string name="goi3_greeting_format">Xin chào, %1$s (Độc giả)</string>
+    <string name="goi3_btn_change_pass">Đổi MK</string>
+
+    <!-- Tim kiem & Loc -->
+    <string name="goi3_search_section">Tìm kiếm sách thông minh</string>
+    <string name="goi3_search_hint">Nhập tên sách, tác giả, mã...</string>
+    <string name="goi3_btn_search">Tìm</string>
+    <string name="goi3_label_category">Thể loại:</string>
+    <string name="goi3_category_all_format">Tất cả (%1$d)</string>
+    <string name="goi3_category_unknown">Chưa phân loại</string>
+
+    <!-- Ke noi bat & Danh sach -->
+    <string name="goi3_section_featured">Sách mới &amp; Nổi bật</string>
+    <string name="goi3_section_book_list">Danh sách đầu sách</string>
+    <string name="goi3_result_count_format">%1$d đầu sách</string>
+    <string name="goi3_empty_books">Không tìm thấy đầu sách phù hợp với điều kiện lọc.</string>
+    <string name="goi3_badge_featured">Nổi bật</string>
+    <string name="goi3_badge_featured_upper">NỔI BẬT</string>
+    <string name="goi3_badge_new">Mới</string>
+    <string name="goi3_stock_available">Còn %1$d/%2$d</string>
+    <string name="goi3_stock_out">Hết 0/%1$d</string>
+    <string name="goi3_stock_out_short">Hết sách</string>
+
+    <!-- Man hinh Chi tiet sach -->
+    <string name="goi3_detail_title">Chi tiết đầu sách</string>
+    <string name="goi3_detail_code_format">Mã sách: %1$s</string>
+    <string name="goi3_detail_share">Chia sẻ</string>
+    <string name="goi3_detail_author_format">Tác giả: %1$s</string>
+    <string name="goi3_detail_publisher_format">%1$s • Năm %2$s</string>
+    <string name="goi3_detail_publisher_only_format">NXB: %1$s</string>
+    <string name="goi3_detail_stock_available_format">✓ Còn %1$d / %2$d quyển</string>
+    <string name="goi3_detail_stock_out_format">✕ Hết sách (0 / %1$d quyển)</string>
+    <string name="goi3_detail_intro_title">Giới thiệu nội dung sách</string>
+    <string name="goi3_detail_no_desc">Đang cập nhật mô tả nội dung cho đầu sách này.</string>
+    <string name="goi3_detail_borrow_section">Mượn sách trực tuyến</string>
+    <string name="goi3_btn_send_borrow">GỬI YÊU CẦU MƯỢN SÁCH</string>
+    <string name="goi3_btn_out_of_stock">TẠM HẾT SÁCH TRONG KHO</string>
+    <string name="goi3_borrow_note">Tạo phiếu ở trạng thái CHỜ DUYỆT — Chỉ trừ kho khi Quản trị viên bấm Duyệt.</string>
+    <string name="goi3_btn_share_book">Chia sẻ sách</string>
+    <string name="goi3_btn_call_librarian">Gọi thủ thư</string>
+    <string name="goi3_btn_prev_book">◀ Sách trước</string>
+    <string name="goi3_btn_next_book">Sách sau ▶</string>
+    <string name="goi3_position_format">Sách %1$d / %2$d</string>
+
+    <!-- Hotline & Share -->
+    <string name="goi3_librarian_phone">02438544264</string>
+    <string name="goi3_share_subject_format">[Thư viện UTT] Giới thiệu sách: %1$s</string>
+    <string name="goi3_share_body_format">📚 %1$s\nMã sách: %2$s\nTác giả: %3$s\nThể loại: %4$s\nTình trạng: %5$s\n\nGiới thiệu: %6$s\n— Ứng dụng Thư viện UTT (Nhóm 7)</string>
+    <string name="goi3_share_chooser_title">Chia sẻ thông tin sách qua</string>
+
+    <!-- Bottom Navigation 4 muc -->
+    <string name="goi3_nav_home">Trang chủ</string>
+    <string name="goi3_nav_loan">Phiếu mượn</string>
+    <string name="goi3_nav_history">Lịch sử</string>
+    <string name="goi3_nav_account">Tài khoản</string>
+
+    <!-- Thong bao -->
+    <string name="goi3_msg_out_of_stock">Sách hiện đã hết trong kho, vui lòng chọn đầu sách khác.</string>
+    <string name="goi3_msg_first_book">Đang ở đầu sách đầu tiên trong danh sách.</string>
+    <string name="goi3_msg_last_book">Đang ở đầu sách cuối cùng trong danh sách.</string>
+    <string name="goi3_msg_book_not_found">Không tìm thấy thông tin đầu sách.</string>
+    <string name="goi3_msg_screen_unavailable">Chức năng %1$s sẽ tự động liên kết sau khi nhóm gộp nhánh của gói tương ứng.</string>
+    <string name="goi3_msg_no_dialer">Thiết bị không hỗ trợ ứng dụng gọi điện.</string>
+</resources>
