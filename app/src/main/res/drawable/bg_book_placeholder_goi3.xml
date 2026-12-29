@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="90dp"
+    android:height="120dp"
+    android:viewportWidth="90"
+    android:viewportHeight="120">
+    <!-- Bia sach du phong chuan tong Navy Nhom 7 -->
+    <path
+        android:fillColor="#FF1E3A5F"
+        android:pathData="M6,0h78c3.3,0 6,2.7 6,6v108c0,3.3 -2.7,6 -6,6H6c-3.3,0 -6,-2.7 -6,-6V6c0,-3.3 2.7,-6 6,-6z" />
+    <path
+        android:fillColor="#FF142945"
+        android:pathData="M0,6c0,-3.3 2.7,-6 6,-6h6v120H6c-3.3,0 -6,-2.7 -6,-6V6z" />
+    <path
+        android:fillColor="#FFE67E22"
+        android:pathData="M22,18h54v4H22z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M22,28h46v4H22zM22,36h32v3H22z" />
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M34,56h28c2.2,0 4,1.8 4,4v26c0,2.2 -1.8,4 -4,4H34c-2.2,0 -4,-1.8 -4,-4V60c0,-2.2 1.8,-4 4,-4z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,65h20v3H38zM38,72h16v3H38zM38,79h12v3H38z" />
+    <path
+        android:fillColor="#99FFFFFF"
+        android:pathData="M22,104h26v3H22z" />
+</vector>

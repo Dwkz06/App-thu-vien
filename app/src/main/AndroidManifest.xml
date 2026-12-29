@@ -30,6 +30,16 @@
             android:name=".ui.QuanLyTheLoaiActivity"
             android:exported="false"
             android:label="@string/title_quan_ly_the_loai" />
+        <activity
+            android:name=".activity.HomeDocGiaActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.ChiTietSachActivity"
+            android:exported="false" />
+        <activity android:name=".activity.TaoPhieuMuonActivity" android:exported="true" />
+        <activity android:name=".activity.LichSuDocGiaActivity" android:exported="false" />
+        <activity android:name=".activity.DuyetPhieuMuonActivity" android:exported="false" />
     </application>
 
 </manifest>

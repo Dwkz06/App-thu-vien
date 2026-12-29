@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/goi3_card_bg"
+    android:elevation="6dp"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/goi3_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+        <LinearLayout
+            android:id="@+id/btn_nav_trang_chu"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/img_nav_trang_chu"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/goi3_nav_home"
+                android:src="@drawable/ic_home"
+                app:tint="@color/colorPrimary" />
+
+            <TextView
+                android:id="@+id/tv_nav_trang_chu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/goi3_nav_home"
+                android:textColor="@color/colorPrimary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_nav_phieu_muon"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/img_nav_phieu_muon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/goi3_nav_loan"
+                android:src="@drawable/ic_loan_goi3"
+                app:tint="@color/goi3_nav_inactive" />
+
+            <TextView
+                android:id="@+id/tv_nav_phieu_muon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/goi3_nav_loan"
+                android:textColor="@color/goi3_nav_inactive"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_nav_lich_su"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/img_nav_lich_su"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/goi3_nav_history"
+                android:src="@drawable/ic_history"
+                app:tint="@color/goi3_nav_inactive" />
+
+            <TextView
+                android:id="@+id/tv_nav_lich_su"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/goi3_nav_history"
+                android:textColor="@color/goi3_nav_inactive"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_nav_tai_khoan"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/img_nav_tai_khoan"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/goi3_nav_account"
+                android:src="@drawable/ic_person"
+                app:tint="@color/goi3_nav_inactive" />
+
+            <TextView
+                android:id="@+id/tv_nav_tai_khoan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/goi3_nav_account"
+                android:textColor="@color/goi3_nav_inactive"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
