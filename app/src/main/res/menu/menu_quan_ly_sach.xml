@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_them"
+        android:icon="@drawable/ic_add"
+        android:title="@string/action_them"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_the_loai"
+        android:title="@string/title_quan_ly_the_loai"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gói 2: Thể loại & Kho sách (Admin). Tách file riêng để không xung đột với các gói khác. -->
+<resources>
+    <string name="title_quan_ly_the_loai">Quản lý thể loại</string>
+    <string name="title_quan_ly_sach">Quản lý kho sách</string>
+    <string name="action_them">Thêm</string>
+    <string name="action_sua">Sửa</string>
+    <string name="action_xoa">Xóa</string>
+    <string name="action_luu">Lưu</string>
+    <string name="action_huy">Hủy</string>
+    <string name="action_dong">Đóng</string>
+    <string name="mo_ta_nut_tuy_chon">Tùy chọn cho %1$s</string>
+
+    <string name="them_the_loai">Thêm thể loại</string>
+    <string name="sua_the_loai">Sửa thể loại</string>
+    <string name="hint_ten_the_loai">Tên thể loại *</string>
+    <string name="hint_mo_ta">Mô tả</string>
+    <string name="so_dau_sach">%1$d đầu sách</string>
+    <string name="chua_co_the_loai">Chưa có thể loại nào. Bấm + để thêm.</string>
+    <string name="chua_phan_loai">Chưa phân loại</string>
+
+    <string name="them_sach">Thêm sách</string>
+    <string name="sua_sach">Sửa sách</string>
+    <string name="hint_ma_code">Mã sách * (ví dụ CNTT-005)</string>
+    <string name="hint_ten_sach">Tên sách *</string>
+    <string name="hint_tac_gia">Tác giả *</string>
+    <string name="hint_nha_xuat_ban">Nhà xuất bản</string>
+    <string name="hint_nam_xuat_ban">Năm xuất bản</string>
+    <string name="hint_tong_so_luong">Tổng số lượng *</string>
+    <string name="label_the_loai">Thể loại</string>
+    <string name="label_anh_bia">Ảnh bìa (vuốt ngang để chọn)</string>
+    <string name="label_noi_bat">Sách nổi bật</string>
+    <string name="nhan_noi_bat">Nổi bật</string>
+    <string name="mo_ta_anh_bia">Ảnh bìa %1$s</string>
+    <string name="ma_va_tac_gia">%1$s • %2$s</string>
+    <string name="ton_kho">Còn %1$d/%2$d cuốn</string>
+    <string name="chua_co_sach">Chưa có sách nào. Bấm + để thêm.</string>
+
+    <string name="loi_bat_buoc">Không được để trống</string>
+    <string name="loi_trung_ten_the_loai">Tên thể loại đã tồn tại</string>
+    <string name="loi_trung_ma_code">Mã sách đã tồn tại</string>
+    <string name="loi_nam_xuat_ban">Năm phải từ 1000 đến %1$d</string>
+    <string name="loi_so_luong_nho_hon_dang_muon">Đang có %1$d cuốn được mượn, tổng không được nhỏ hơn</string>
+    <string name="loi_luu">Không lưu được, vui lòng thử lại</string>
+
+    <string name="da_them">Đã thêm “%1$s”</string>
+    <string name="da_cap_nhat">Đã cập nhật “%1$s”</string>
+    <string name="da_xoa">Đã xóa “%1$s”</string>
+
+    <string name="xac_nhan_xoa">Xác nhận xóa</string>
+    <string name="hoi_xoa">Bạn có chắc muốn xóa “%1$s”? Thao tác này không hoàn tác được.</string>
+    <string name="khong_the_xoa">Không thể xóa</string>
+    <string name="chan_xoa_the_loai">Thể loại “%1$s” đang có %2$d đầu sách. Hãy chuyển hoặc xóa các sách đó trước.</string>
+    <string name="chan_xoa_sach_dang_muon">Sách “%1$s” đang nằm trong phiếu chờ duyệt, đang mượn hoặc quá hạn.</string>
+    <string name="chan_xoa_sach_lich_su">Sách “%1$s” đã có trong lịch sử phiếu mượn nên phải giữ lại.</string>
+</resources>

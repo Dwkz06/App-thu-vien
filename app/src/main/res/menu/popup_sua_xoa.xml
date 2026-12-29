@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/popup_sua"
+        android:title="@string/action_sua" />
+    <item
+        android:id="@+id/popup_xoa"
+        android:title="@string/action_xoa" />
+</menu>

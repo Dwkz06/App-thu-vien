@@ -110,8 +110,19 @@ public class SachDAO {
         }
     }
 
+    // Sach da tung nam trong bat ky phieu muon nao (ke ca DA_TRA, TU_CHOI) thi khoa ngoai
+    // ChiTietPhieuMuon.maSach (ON DELETE NO ACTION) se chan xoa.
+    public boolean hasLoanHistory(int maSach) {
+        String sql = "SELECT 1 FROM " + MyDatabase.TABLE_CHI_TIET_PHIEU_MUON
+                + " WHERE " + MyDatabase.COL_MA_SACH + " = ? LIMIT 1";
+        try (Cursor c = db.SelectData(sql, String.valueOf(maSach))) {
+            return c.moveToFirst();
+        }
+    }
+
+    // Tra ve -1 neu sach con rang buoc voi phieu muon.
     public int delete(int maSach) {
-        if (hasActiveLoans(maSach)) {
+        if (hasLoanHistory(maSach)) {
             return -1;
         }
         return db.Delete(MyDatabase.TABLE_SACH,

@@ -37,30 +37,48 @@ public class TheLoaiDAO {
         return list;
     }
 
-    public long insert(TheLoai theLoai) {
-        ContentValues values = new ContentValues();
-        values.put(MyDatabase.COL_TEN_THE_LOAI, theLoai.getTenTheLoai());
-        values.put(MyDatabase.COL_MO_TA, theLoai.getMoTa());
-        return db.Insert(MyDatabase.TABLE_THE_LOAI, null, values);
+    // So sanh bang Java vi SQLite chi bo qua hoa/thuong voi chu cai ASCII, khong dung cho tieng Viet.
+    public boolean isTenTheLoaiExists(String tenTheLoai, int excludeMaTheLoai) {
+        for (TheLoai theLoai : getAll()) {
+            if (theLoai.getMaTheLoai() != excludeMaTheLoai
+                    && theLoai.getTenTheLoai().equalsIgnoreCase(tenTheLoai)) {
+                return true;
+            }
+        }
+        return false;
     }
 
+    // Tra ve -1 neu trung ten the loai.
+    public long insert(TheLoai theLoai) {
+        if (isTenTheLoaiExists(theLoai.getTenTheLoai(), 0)) {
+            return -1;
+        }
+        return db.Insert(MyDatabase.TABLE_THE_LOAI, null, toContentValues(theLoai));
+    }
+
+    // Tra ve -1 neu trung ten voi the loai khac.
     public int update(TheLoai theLoai) {
-        ContentValues values = new ContentValues();
-        values.put(MyDatabase.COL_TEN_THE_LOAI, theLoai.getTenTheLoai());
-        values.put(MyDatabase.COL_MO_TA, theLoai.getMoTa());
-        return db.Update(MyDatabase.TABLE_THE_LOAI, values,
+        if (isTenTheLoaiExists(theLoai.getTenTheLoai(), theLoai.getMaTheLoai())) {
+            return -1;
+        }
+        return db.Update(MyDatabase.TABLE_THE_LOAI, toContentValues(theLoai),
                 MyDatabase.COL_MA_THE_LOAI + " = ?",
                 new String[]{String.valueOf(theLoai.getMaTheLoai())});
     }
 
-    public boolean hasBooks(int maTheLoai) {
-        String sql = "SELECT 1 FROM " + MyDatabase.TABLE_SACH
-                + " WHERE " + MyDatabase.COL_MA_THE_LOAI + " = ? LIMIT 1";
+    public int countBooks(int maTheLoai) {
+        String sql = "SELECT COUNT(*) FROM " + MyDatabase.TABLE_SACH
+                + " WHERE " + MyDatabase.COL_MA_THE_LOAI + " = ?";
         try (Cursor c = db.SelectData(sql, String.valueOf(maTheLoai))) {
-            return c.moveToFirst();
+            return c.moveToFirst() ? c.getInt(0) : 0;
         }
     }
 
+    public boolean hasBooks(int maTheLoai) {
+        return countBooks(maTheLoai) > 0;
+    }
+
+    // Tra ve -1 neu the loai con sach (khoa ngoai Sach.maTheLoai ON DELETE RESTRICT).
     public int delete(int maTheLoai) {
         if (hasBooks(maTheLoai)) {
             return -1;
@@ -68,5 +86,12 @@ public class TheLoaiDAO {
         return db.Delete(MyDatabase.TABLE_THE_LOAI,
                 MyDatabase.COL_MA_THE_LOAI + " = ?",
                 new String[]{String.valueOf(maTheLoai)});
+    }
+
+    private ContentValues toContentValues(TheLoai theLoai) {
+        ContentValues values = new ContentValues();
+        values.put(MyDatabase.COL_TEN_THE_LOAI, theLoai.getTenTheLoai());
+        values.put(MyDatabase.COL_MO_TA, theLoai.getMoTa());
+        return values;
     }
 }
