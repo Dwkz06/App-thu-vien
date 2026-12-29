@@ -89,7 +89,7 @@ public class DuyetPhieuMuonActivity extends AppCompatActivity implements View.On
         btnChoDuyet.setText("Chờ (" + phieuMuonDAO.countByTrangThai("CHO_DUYET") + ")");
         btnDangMuon.setText("Mượn (" + phieuMuonDAO.countByTrangThai("DANG_MUON") + ")");
         btnQuaHan.setText("Quá hạn (" + phieuMuonDAO.countByTrangThai("QUA_HAN") + ")");
-        btnDaTra.setText("Đã trả (" + phieuMuonDAO.countByTrangThai("DA_HOAN_THANH") + ")");
+        btnDaTra.setText("Đã trả (" + phieuMuonDAO.countByTrangThai("DA_TRA") + ")");
 
         listPhieu.clear();
         listPhieu.addAll(phieuMuonDAO.getByTrangThai(trangThaiDangChon));
@@ -110,7 +110,7 @@ public class DuyetPhieuMuonActivity extends AppCompatActivity implements View.On
             trangThaiDangChon = "QUA_HAN";
             loadDuLieu();
         } else if (id == R.id.btn_ad_da_tra) {
-            trangThaiDangChon = "DA_HOAN_THANH"; // Khớp CHECK của MyDatabase.java
+            trangThaiDangChon = "DA_TRA"; // Khớp CHECK của MyDatabase.java
             loadDuLieu();
         }
     }

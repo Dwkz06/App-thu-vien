@@ -3,7 +3,6 @@ package com.example.quanlythuvien.database.dao;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
 
 import com.example.quanlythuvien.database.MyDatabase;
 
@@ -17,22 +16,20 @@ public class ChiTietPhieuMuonDAO {
         this.dbHelper = new MyDatabase(context);
     }
 
-    // Thêm 1 dòng chi tiết phiếu mượn
-    public long insertChiTiet(int maPhieuMuon, int maSach, int soLuongMuon) {
+    public long insertChiTiet(int maPhieuMuon, int maSach, int soLuong) {
         ContentValues values = new ContentValues();
         values.put(MyDatabase.COL_MA_PHIEU_MUON, maPhieuMuon);
         values.put(MyDatabase.COL_MA_SACH, maSach);
-        values.put(MyDatabase.COL_SO_LUONG_MUON, soLuongMuon);
+        values.put(MyDatabase.COL_SO_LUONG, soLuong);
         return dbHelper.Insert(MyDatabase.TABLE_CHI_TIET_PHIEU_MUON, null, values);
     }
 
-    // Lấy danh sách dòng hiển thị đầu sách trong phiếu (kèm tồn kho nếu Admin đang duyệt)
     public List<String> getDanhSachHienThi(int maPhieuMuon, boolean hienThiTonKho) {
         List<String> lines = new ArrayList<>();
         Cursor cursor = null;
         try {
             String sql = "SELECT s." + MyDatabase.COL_TEN_SACH + ", "
-                    + "ct." + MyDatabase.COL_SO_LUONG_MUON + ", "
+                    + "ct." + MyDatabase.COL_SO_LUONG + ", "
                     + "s." + MyDatabase.COL_SO_LUONG_CON + " "
                     + "FROM " + MyDatabase.TABLE_CHI_TIET_PHIEU_MUON + " ct "
                     + "INNER JOIN " + MyDatabase.TABLE_SACH + " s "
@@ -62,7 +59,6 @@ public class ChiTietPhieuMuonDAO {
         return lines;
     }
 
-    // Xóa toàn bộ chi tiết của 1 phiếu mượn (nếu cần)
     public int deleteByMaPhieuMuon(int maPhieuMuon) {
         return dbHelper.Delete(
                 MyDatabase.TABLE_CHI_TIET_PHIEU_MUON,

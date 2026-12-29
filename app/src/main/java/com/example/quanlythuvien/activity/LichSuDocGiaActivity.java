@@ -108,7 +108,7 @@ public class LichSuDocGiaActivity extends AppCompatActivity implements View.OnCl
             trangThaiDangChon = "QUA_HAN";
             loadDuLieu();
         } else if (id == R.id.btn_ls_da_tra) {
-            trangThaiDangChon = "DA_HOAN_THANH"; // Khớp CHECK của MyDatabase.java
+            trangThaiDangChon = "DA_TRA"; // Khớp CHECK của MyDatabase.java
             loadDuLieu();
         }
     }

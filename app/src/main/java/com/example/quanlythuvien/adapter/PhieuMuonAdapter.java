@@ -104,7 +104,7 @@ public class PhieuMuonAdapter extends BaseAdapter {
             holder.tvTrangThai.setTextColor(0xFFE67E22);
         } else if ("DANG_MUON".equals(tt) || "DA_DUYET".equals(tt)) {
             holder.tvTrangThai.setTextColor(0xFF1E3A5F);
-        } else if ("DA_HOAN_THANH".equals(tt)) {
+        } else if ("DA_TRA".equals(tt)) {
             holder.tvTrangThai.setTextColor(0xFF15803D);
         } else {
             holder.tvTrangThai.setTextColor(0xFFDC2626); // QUA_HAN, TU_CHOI
