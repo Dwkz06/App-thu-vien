@@ -21,7 +21,6 @@ public class PhieuMuonDAO {
         this.dbHelper = new MyDatabase(context);
     }
 
-    // Dữ liệu hiển thị 1 phiếu mượn
     public static class PhieuMuonRow {
         public int maPhieuMuon;
         public int maNguoiDung;
@@ -43,7 +42,6 @@ public class PhieuMuonDAO {
         }
     }
 
-    // Dữ liệu hiển thị 1 đầu sách trong màn chọn mượn
     public static class SachChonRow {
         public int maSach;
         public String tenSach;
@@ -63,14 +61,7 @@ public class PhieuMuonDAO {
         }
     }
 
-    /**
-     * TC08: Độc giả gửi yêu cầu mượn nhiều đầu sách.
-     * - Kiểm tra tài khoản TrangThai = 1 và từng sách SoLuongCon >= SoLuongMuon.
-     * - Chèn PhieuMuon (TrangThai = 'CHO_DUYET', NgayYeuCau = hôm nay, HanTra = hanTra, NgayMuon = null).
-     * - Chèn các dòng ChiTietPhieuMuon.
-     * - CHƯA trừ Sach.SoLuongCon.
-     */
-    public String taoYeuCauMuon(int maNguoiDung, String ngayYeuCau, String hanTra,
+    public String taoYeuCauMuon(int maNguoiDung, String ngayMuon, String hanTra,
                                 String ghiChu, Map<Integer, Integer> mapSachSoLuong) {
         if (mapSachSoLuong == null || mapSachSoLuong.isEmpty()) {
             return "Vui lòng chọn ít nhất 1 đầu sách để mượn.";
@@ -82,7 +73,6 @@ public class PhieuMuonDAO {
 
         db.beginTransaction();
         try {
-            // 1. Kiểm tra tài khoản độc giả đang hoạt động
             cursorUser = db.rawQuery(
                     "SELECT " + MyDatabase.COL_TRANG_THAI + " FROM " + MyDatabase.TABLE_NGUOI_DUNG
                             + " WHERE " + MyDatabase.COL_MA_NGUOI_DUNG + " = ?",
@@ -95,7 +85,6 @@ public class PhieuMuonDAO {
                 return "Tài khoản của bạn đang bị khóa, không thể gửi yêu cầu mượn.";
             }
 
-            // 2. Kiểm tra tồn kho từng sách (CHƯA trừ kho)
             for (Map.Entry<Integer, Integer> entry : mapSachSoLuong.entrySet()) {
                 int maSach = entry.getKey();
                 int slMuon = entry.getValue();
@@ -122,11 +111,14 @@ public class PhieuMuonDAO {
                 }
             }
 
-            // 3. Chèn PhieuMuon (TrangThai = 'CHO_DUYET')
+            // Truyền ngày hiện tại (yyyy-MM-dd) vào COL_NGAY_MUON vì cột này NOT NULL
+            String ngayHienTai = (ngayMuon != null && !ngayMuon.isEmpty())
+                    ? ngayMuon
+                    : new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+
             ContentValues pmValues = new ContentValues();
             pmValues.put(MyDatabase.COL_MA_NGUOI_DUNG, maNguoiDung);
-            pmValues.put(MyDatabase.COL_NGAY_YEU_CAU, ngayYeuCau);
-            pmValues.putNull(MyDatabase.COL_NGAY_MUON);
+            pmValues.put(MyDatabase.COL_NGAY_MUON, ngayHienTai);
             pmValues.put(MyDatabase.COL_HAN_TRA, hanTra);
             pmValues.put(MyDatabase.COL_TRANG_THAI, "CHO_DUYET");
             pmValues.put(MyDatabase.COL_GHI_CHU, ghiChu != null ? ghiChu : "");
@@ -136,12 +128,11 @@ public class PhieuMuonDAO {
                 return "Lỗi khi tạo phiếu mượn.";
             }
 
-            // 4. Chèn ChiTietPhieuMuon (UNIQUE(MaPhieuMuon, MaSach))
             for (Map.Entry<Integer, Integer> entry : mapSachSoLuong.entrySet()) {
                 ContentValues ctValues = new ContentValues();
                 ctValues.put(MyDatabase.COL_MA_PHIEU_MUON, (int) maPhieuMoi);
                 ctValues.put(MyDatabase.COL_MA_SACH, entry.getKey());
-                ctValues.put(MyDatabase.COL_SO_LUONG_MUON, entry.getValue());
+                ctValues.put(MyDatabase.COL_SO_LUONG, entry.getValue());
                 long ctId = db.insert(MyDatabase.TABLE_CHI_TIET_PHIEU_MUON, null, ctValues);
                 if (ctId == -1) {
                     return "Lỗi khi lưu chi tiết phiếu mượn.";
@@ -159,14 +150,6 @@ public class PhieuMuonDAO {
         }
     }
 
-    /**
-     * TC09 & TC10: Admin Duyệt phiếu bằng SQLite Transaction.
-     * - Kiểm tra TrangThai = 'CHO_DUYET'.
-     * - Kiểm tra HanTra >= ngayHomNay (thỏa mãn CHECK của MyDatabase).
-     * - Kiểm tra lại SoLuongCon >= SoLuongMuon cho từng đầu sách; nếu thiếu -> Rollback.
-     * - Trừ Sach.SoLuongCon -= SoLuongMuon.
-     * - Cập nhật PhieuMuon: TrangThai = 'DANG_MUON', NgayMuon = hôm nay.
-     */
     public String duyetPhieuMuon(int maPhieuMuon) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         Cursor cursorPM = null;
@@ -196,7 +179,7 @@ public class PhieuMuonDAO {
             }
 
             String sqlCT = "SELECT ct." + MyDatabase.COL_MA_SACH + ", "
-                    + "ct." + MyDatabase.COL_SO_LUONG_MUON + ", "
+                    + "ct." + MyDatabase.COL_SO_LUONG + ", "
                     + "s." + MyDatabase.COL_TEN_SACH + ", "
                     + "s." + MyDatabase.COL_SO_LUONG_CON + " "
                     + "FROM " + MyDatabase.TABLE_CHI_TIET_PHIEU_MUON + " ct "
@@ -217,14 +200,12 @@ public class PhieuMuonDAO {
                 int slCon = cursorCT.getInt(3);
 
                 if (slCon < slMuon) {
-                    // Không gọi setTransactionSuccessful -> tự động Rollback
                     return "Không thể duyệt! Sách \"" + tenSach + "\" chỉ còn " + slCon
                             + " quyển (yêu cầu mượn " + slMuon + ").";
                 }
                 danhSachTruKho.add(new int[]{maSach, slCon - slMuon});
             } while (cursorCT.moveToNext());
 
-            // Trừ tồn kho cho từng sách
             for (int[] item : danhSachTruKho) {
                 ContentValues sachValues = new ContentValues();
                 sachValues.put(MyDatabase.COL_SO_LUONG_CON, item[1]);
@@ -239,7 +220,6 @@ public class PhieuMuonDAO {
                 }
             }
 
-            // Đổi trạng thái phiếu sang DANG_MUON & ghi NgayMuon
             ContentValues pmValues = new ContentValues();
             pmValues.put(MyDatabase.COL_TRANG_THAI, "DANG_MUON");
             pmValues.put(MyDatabase.COL_NGAY_MUON, ngayHomNay);
@@ -264,9 +244,6 @@ public class PhieuMuonDAO {
         }
     }
 
-    /**
-     * TC11: Admin Từ chối phiếu -> đổi sang TU_CHOI, lưu GhiChu, KHÔNG trừ kho.
-     */
     public boolean tuChoiPhieuMuon(int maPhieuMuon, String lyDo) {
         ContentValues values = new ContentValues();
         values.put(MyDatabase.COL_TRANG_THAI, "TU_CHOI");
@@ -281,14 +258,12 @@ public class PhieuMuonDAO {
         return rows > 0;
     }
 
-    // Lấy danh sách phiếu theo trạng thái (Admin)
     public List<PhieuMuonRow> getByTrangThai(String trangThai) {
         List<PhieuMuonRow> list = new ArrayList<>();
         Cursor cursor = null;
         try {
             String baseSelect = "SELECT " + MyDatabase.COL_MA_PHIEU_MUON + ", "
                     + MyDatabase.COL_MA_NGUOI_DUNG + ", "
-                    + MyDatabase.COL_NGAY_YEU_CAU + ", "
                     + MyDatabase.COL_NGAY_MUON + ", "
                     + MyDatabase.COL_HAN_TRA + ", "
                     + MyDatabase.COL_TRANG_THAI + ", "
@@ -315,14 +290,12 @@ public class PhieuMuonDAO {
         return list;
     }
 
-    // Lấy danh sách phiếu của 1 độc giả theo trạng thái
     public List<PhieuMuonRow> getByNguoiDung(int maNguoiDung, String trangThai) {
         List<PhieuMuonRow> list = new ArrayList<>();
         Cursor cursor = null;
         try {
             String baseSelect = "SELECT " + MyDatabase.COL_MA_PHIEU_MUON + ", "
                     + MyDatabase.COL_MA_NGUOI_DUNG + ", "
-                    + MyDatabase.COL_NGAY_YEU_CAU + ", "
                     + MyDatabase.COL_NGAY_MUON + ", "
                     + MyDatabase.COL_HAN_TRA + ", "
                     + MyDatabase.COL_TRANG_THAI + ", "
@@ -396,7 +369,7 @@ public class PhieuMuonDAO {
                     + MyDatabase.COL_TEN_SACH + ", "
                     + MyDatabase.COL_TAC_GIA + ", "
                     + MyDatabase.COL_NHA_XUAT_BAN + ", "
-                    + MyDatabase.COL_SO_LUONG + ", "
+                    + MyDatabase.COL_TONG_SO_LUONG + ", "
                     + MyDatabase.COL_SO_LUONG_CON
                     + " FROM " + MyDatabase.TABLE_SACH
                     + " ORDER BY " + MyDatabase.COL_SO_LUONG_CON + " DESC, "
@@ -422,14 +395,15 @@ public class PhieuMuonDAO {
     }
 
     private PhieuMuonRow readPhieuMuonRow(Cursor c) {
+        String ngayMuon = c.getString(2);
         return new PhieuMuonRow(
                 c.getInt(0),
                 c.getInt(1),
-                c.getString(2),
+                ngayMuon,
+                ngayMuon,
                 c.getString(3),
                 c.getString(4),
-                c.getString(5),
-                c.getString(6)
+                c.getString(5)
         );
     }
 }
